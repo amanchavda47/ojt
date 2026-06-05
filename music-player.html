@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player UI</title>
+  <link rel="stylesheet" href="music-player.css" />
+</head>
+<body>
+  <div class="player-shell">
+    <header class="player-header">
+      <div>
+        <p class="eyebrow">Now Playing</p>
+        <h1>Acoustic Nights</h1>
+        <p class="subtitle">A clean music player interface for your static website.</p>
+      </div>
+      <button class="button button-secondary">Browse Library</button>
+    </header>
+
+    <main class="player-main">
+      <section class="album-card">
+        <div class="album-image">
+          <div class="album-badge">Top Hit</div>
+        </div>
+        <div class="track-info">
+          <p class="track-meta">Mellow Vibes • 2026</p>
+          <h2>Golden Hour</h2>
+          <p>Enjoy this soothing track while you explore the player controls.</p>
+        </div>
+      </section>
+
+      <section class="controls-card">
+        <div class="progress-row">
+          <span id="currentTime">0:00</span>
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span id="duration">3:45</span>
+        </div>
+
+        <div class="playback-controls">
+          <button class="icon-button" id="prevBtn" aria-label="Previous track">⏮</button>
+          <button class="play-button" id="playPauseBtn" aria-label="Play">▶</button>
+          <button class="icon-button" id="nextBtn" aria-label="Next track">⏭</button>
+        </div>
+
+        <div class="extra-controls">
+          <button class="button button-tertiary">Repeat</button>
+          <button class="button button-tertiary">Shuffle</button>
+        </div>
+      </section>
+
+      <section class="playlist-card">
+        <div class="playlist-header">
+          <h3>Up Next</h3>
+          <span>5 songs</span>
+        </div>
+        <ul class="track-list" id="trackList">
+          <li class="track-item active" data-title="Golden Hour" data-duration="3:45">
+            <div>
+              <span class="track-title">Golden Hour</span>
+              <span class="track-sub">City Lights</span>
+            </div>
+            <span>3:45</span>
+          </li>
+          <li class="track-item" data-title="Sunrise Drive" data-duration="4:10">
+            <div>
+              <span class="track-title">Sunrise Drive</span>
+              <span class="track-sub">Ocean Studio</span>
+            </div>
+            <span>4:10</span>
+          </li>
+          <li class="track-item" data-title="Midnight Bloom" data-duration="3:30">
+            <div>
+              <span class="track-title">Midnight Bloom</span>
+              <span class="track-sub">Neon Groove</span>
+            </div>
+            <span>3:30</span>
+          </li>
+          <li class="track-item" data-title="Velvet Skies" data-duration="4:05">
+            <div>
+              <span class="track-title">Velvet Skies</span>
+              <span class="track-sub">Starlight Waves</span>
+            </div>
+            <span>4:05</span>
+          </li>
+          <li class="track-item" data-title="Moonlit Echoes" data-duration="3:55">
+            <div>
+              <span class="track-title">Moonlit Echoes</span>
+              <span class="track-sub">Dreamcast</span>
+            </div>
+            <span>3:55</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="music-player.js"></script>
+</body>
+</html>

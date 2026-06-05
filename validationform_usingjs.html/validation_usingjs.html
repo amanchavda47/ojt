@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form with JS Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccd0d8;
+      border-radius: 6px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #4d8cff;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(77, 140, 255, 0.14);
+    }
+
+    .error {
+      color: #c53030;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .success {
+      background: #ecfdf5;
+      color: #276749;
+      border: 1px solid #c6f6d5;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      font-weight: 700;
+      color: #2d3748;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #fff;
+      background: #2b6cb0;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #1e4a8f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registration Form</h1>
+
+    <form id="registrationForm" novalidate>
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" />
+        <div class="error" id="fullnameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" />
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter a strong password" />
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" />
+        <div class="error" id="confirmPasswordError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="birthdate">Birthdate</label>
+        <input type="date" id="birthdate" name="birthdate" />
+        <div class="error" id="birthdateError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" min="10" placeholder="Enter your age" />
+        <div class="error" id="ageError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">Select gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="error" id="genderError"></div>
+      </div>
+
+      <div class="section-title">Occupation</div>
+
+      <div class="form-group">
+        <label for="occupation">Occupation</label>
+        <select id="occupation" name="occupation">
+          <option value="">Select occupation</option>
+          <option value="student">Student</option>
+          <option value="developer">Developer</option>
+          <option value="designer">Designer</option>
+          <option value="teacher">Teacher</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="error" id="occupationError"></div>
+      </div>
+
+      <div class="form-group hidden" id="occupationOtherGroup">
+        <label for="occupationOther">Other Occupation</label>
+        <input type="text" id="occupationOther" name="occupationOther" placeholder="Enter your occupation" />
+        <div class="error" id="occupationOtherError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="resume">Resume (PDF only)</label>
+        <input type="file" id="resume" name="resume" accept="application/pdf,.pdf" />
+        <div class="error" id="resumeError"></div>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div id="successMessage" class="success" style="display:none;">
+      Registration successful! Your data is valid.
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const fullname = document.getElementById('fullname');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const birthdate = document.getElementById('birthdate');
+    const age = document.getElementById('age');
+    const gender = document.getElementById('gender');
+    const occupation = document.getElementById('occupation');
+    const occupationOther = document.getElementById('occupationOther');
+    const occupationOtherGroup = document.getElementById('occupationOtherGroup');
+    const resume = document.getElementById('resume');
+
+    const fullnameError = document.getElementById('fullnameError');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const confirmPasswordError = document.getElementById('confirmPasswordError');
+    const birthdateError = document.getElementById('birthdateError');
+    const ageError = document.getElementById('ageError');
+    const genderError = document.getElementById('genderError');
+    const occupationError = document.getElementById('occupationError');
+    const occupationOtherError = document.getElementById('occupationOtherError');
+    const resumeError = document.getElementById('resumeError');
+    const successMessage = document.getElementById('successMessage');
+
+    function validateEmail(value) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(value);
+    }
+
+    function showError(element, message) {
+      element.textContent = message;
+    }
+
+    function clearErrors() {
+      fullnameError.textContent = '';
+      emailError.textContent = '';
+      passwordError.textContent = '';
+      confirmPasswordError.textContent = '';
+      birthdateError.textContent = '';
+      ageError.textContent = '';
+      genderError.textContent = '';
+      occupationError.textContent = '';
+      occupationOtherError.textContent = '';
+      resumeError.textContent = '';
+      successMessage.style.display = 'none';
+    }
+
+    function toggleOccupationOther() {
+      if (occupation.value === 'other') {
+        occupationOtherGroup.classList.remove('hidden');
+      } else {
+        occupationOtherGroup.classList.add('hidden');
+        occupationOther.value = '';
+        occupationOtherError.textContent = '';
+      }
+    }
+
+    occupation.addEventListener('change', toggleOccupationOther);
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      clearErrors();
+
+      let valid = true;
+
+      if (!fullname.value.trim()) {
+        showError(fullnameError, 'Full name is required.');
+        valid = false;
+      } else if (fullname.value.trim().length < 3) {
+        showError(fullnameError, 'Full name must be at least 3 characters.');
+        valid = false;
+      }
+
+      if (!email.value.trim()) {
+        showError(emailError, 'Email is required.');
+        valid = false;
+      } else if (!validateEmail(email.value.trim())) {
+        showError(emailError, 'Please enter a valid email address.');
+        valid = false;
+      }
+
+      if (!password.value) {
+        showError(passwordError, 'Password is required.');
+        valid = false;
+      } else if (password.value.length < 8) {
+        showError(passwordError, 'Password must be at least 8 characters.');
+        valid = false;
+      }
+
+      if (!confirmPassword.value) {
+        showError(confirmPasswordError, 'Please confirm your password.');
+        valid = false;
+      } else if (confirmPassword.value !== password.value) {
+        showError(confirmPasswordError, 'Passwords do not match.');
+        valid = false;
+      }
+
+      if (!birthdate.value) {
+        showError(birthdateError, 'Birthdate is required.');
+        valid = false;
+      } else {
+        const selectedDate = new Date(birthdate.value);
+        const today = new Date();
+        if (selectedDate >= today) {
+          showError(birthdateError, 'Birthdate must be in the past.');
+          valid = false;
+        }
+      }
+
+      if (!age.value) {
+        showError(ageError, 'Age is required.');
+        valid = false;
+      } else if (Number(age.value) < 10) {
+        showError(ageError, 'You must be at least 10 years old.');
+        valid = false;
+      }
+
+      if (!gender.value) {
+        showError(genderError, 'Please select your gender.');
+        valid = false;
+      }
+
+      if (!occupation.value) {
+        showError(occupationError, 'Please select your occupation.');
+        valid = false;
+      } else if (occupation.value === 'other' && !occupationOther.value.trim()) {
+        showError(occupationOtherError, 'Please enter your occupation.');
+        valid = false;
+      }
+
+      if (!resume.files || resume.files.length === 0) {
+        showError(resumeError, 'Please upload your resume.');
+        valid = false;
+      } else {
+        const file = resume.files[0];
+        const allowedTypes = ['application/pdf'];
+        const fileName = file.name.toLowerCase();
+        if (!allowedTypes.includes(file.type) && !fileName.endsWith('.pdf')) {
+          showError(resumeError, 'Only PDF resumes are allowed.');
+          valid = false;
+        }
+      }
+
+      if (valid) {
+        successMessage.style.display = 'block';
+        occupationOtherGroup.classList.add('hidden');
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>

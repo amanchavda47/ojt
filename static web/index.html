@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />ls
+  <title>My Music Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p>Music listening page</p>
+      <h1>My Favorite Songs</h1>
+      <p>Discover a mix of hit songs and timeless favorites, with cover art and built-in audio playback for a beautiful static music showcase.</p>
+
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search songs or artists..." />
+        <div class="controls-right">
+          <button id="toggle-theme" title="Toggle dark / light">🌓</button>
+          <button id="shuffle" title="Shuffle">🔀</button>
+          <button id="repeat" title="Repeat">🔁</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="song-grid" aria-live="polite"></section>
+    </main>
+
+    <footer>Static music website demo · Song cards with images, titles, and audio controls.</footer>
+
+    <!-- Bottom mini player -->
+    <div id="mini-player" class="mini-player hidden">
+      <div class="mini-left">
+        <img id="mini-cover" src="" alt="cover" />
+        <div>
+          <div id="mini-title">Title</div>
+          <div id="mini-artist">Artist</div>
+        </div>
+      </div>
+      <div class="mini-controls">
+        <button id="mini-prev" title="Previous">⏮️</button>
+        <button id="mini-play" title="Play">▶️</button>
+        <button id="mini-next" title="Next">⏭️</button>
+      </div>
+      <div class="mini-right">
+        <button id="mini-fav">♡</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player UI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1220;
+      --panel: #131b2f;
+      --panel-soft: #1d2643;
+      --text: #eef3ff;
+      --muted: #9cb2d7;
+      --accent: #7c5cff;
+      --accent-strong: #5ac7ff;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(124, 92, 255, 0.22), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(90, 199, 255, 0.16), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .player-shell {
+      width: min(1100px, 100%);
+      display: grid;
+      gap: 24px;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-text {
+      max-width: 680px;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 4vw, 4.2rem);
+      line-height: 1.02;
+    }
+    p.lead {
+      margin: 18px 0 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .hero-button {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 20px 40px rgba(76, 72, 213, 0.24);
+    }
+    .player-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) 1.2fr;
+      gap: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+    }
+    .cover-image {
+      width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.24);
+    }
+    .cover-image img {
+      width: 100%;
+      display: block;
+    }
+    .track-meta {
+      margin: 18px 0 6px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .track-title {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+    .track-artist {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .progress-card {
+      display: grid;
+      gap: 20px;
+      padding: 32px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 28px;
+      border: 1px solid var(--border);
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+    }
+    .progress-bar {
+      flex: 1;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #7c5cff, #5ac7ff);
+      transition: width 0.2s ease;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+    }
+    .control-button,
+    .play-button {
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .control-button:hover,
+    .play-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.12);
+    }
+    .play-button {
+      width: 88px;
+      height: 88px;
+      background: linear-gradient(135deg, #7c5cff, #5ac7ff);
+      box-shadow: 0 24px 56px rgba(92, 73, 255, 0.25);
+      font-size: 2rem;
+    }
+    .playlist {
+      display: grid;
+      gap: 14px;
+    }
+    .playlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .playlist-item:hover {
+      background: rgba(124, 92, 255, 0.12);
+    }
+    .playlist-item.active {
+      background: rgba(124, 92, 255, 0.22);
+    }
+    .playlist-info {
+      display: grid;
+      gap: 4px;
+    }
+    .playlist-title {
+      font-weight: 600;
+    }
+    .playlist-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 900px) {
+      .player-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 620px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .controls {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="player-shell">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Static Music Player</p>
+        <h1>Music Player UI Website</h1>
+        <p class="lead">A simple static music player interface with album art, playback controls, and a playlist. Perfect for a demo or landing page.</p>
+        <a class="hero-button" href="#player">Open Player</a>
+      </div>
+      <div class="cover-image">
+        <img src="album-cover.svg" alt="Album artwork for the featured song" />
+      </div>
+    </section>
+
+    <section id="player" class="player-grid">
+      <article class="card">
+        <p class="track-meta">Featured Song</p>
+        <h2 class="track-title">Golden Hour</h2>
+        <p class="track-artist">by City Lights</p>
+        <div class="cover-image" style="margin-top: 24px;">
+          <img src="album-cover.svg" alt="Golden Hour album art" />
+        </div>
+      </article>
+
+      <article class="card progress-card">
+        <div class="progress-row">
+          <span id="currentTime">0:00</span>
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span id="duration">3:45</span>
+        </div>
+        <div class="controls">
+          <button class="control-button" id="prevBtn" aria-label="Previous track">⏮</button>
+          <button class="play-button" id="playPauseBtn" aria-label="Play">▶</button>
+          <button class="control-button" id="nextBtn" aria-label="Next track">⏭</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="card playlist">
+      <div class="track-meta">Now Playing</div>
+      <div class="playlist-item active" data-title="Golden Hour" data-duration="3:45">
+        <div class="playlist-info">
+          <span class="playlist-title">Golden Hour</span>
+          <span class="playlist-subtitle">City Lights</span>
+        </div>
+        <span>3:45</span>
+      </div>
+      <div class="playlist-item" data-title="Sunrise Drive" data-duration="4:10">
+        <div class="playlist-info">
+          <span class="playlist-title">Sunrise Drive</span>
+          <span class="playlist-subtitle">Ocean Studio</span>
+        </div>
+        <span>4:10</span>
+      </div>
+      <div class="playlist-item" data-title="Midnight Bloom" data-duration="3:30">
+        <div class="playlist-info">
+          <span class="playlist-title">Midnight Bloom</span>
+          <span class="playlist-subtitle">Neon Groove</span>
+        </div>
+        <span>3:30</span>
+      </div>
+      <div class="playlist-item" data-title="Velvet Skies" data-duration="4:05">
+        <div class="playlist-info">
+          <span class="playlist-title">Velvet Skies</span>
+          <span class="playlist-subtitle">Starlight Waves</span>
+        </div>
+        <span>4:05</span>
+      </div>
+      <div class="playlist-item" data-title="Moonlit Echoes" data-duration="3:55">
+        <div class="playlist-info">
+          <span class="playlist-title">Moonlit Echoes</span>
+          <span class="playlist-subtitle">Dreamcast</span>
+        </div>
+        <span>3:55</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const playlistItems = Array.from(document.querySelectorAll('.playlist-item'));
+
+    let isPlaying = false;
+    let currentTrack = 0;
+    let duration = 225;
+    let progress = 0;
+    let timer;
+
+    const formatTime = (seconds) => {
+      const mins = Math.floor(seconds / 60);
+      const secs = String(seconds % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    };
+
+    const updateProgress = () => {
+      currentTimeEl.textContent = formatTime(progress);
+      progressFill.style.width = `${(progress / duration) * 100}%`;
+    };
+
+    const setTrack = (index) => {
+      playlistItems.forEach((item, idx) => item.classList.toggle('active', idx === index));
+      currentTrack = index;
+      duration = parseDuration(playlistItems[index].dataset.duration);
+      durationEl.textContent = playlistItems[index].dataset.duration;
+      progress = 0;
+      updateProgress();
+    };
+
+    const parseDuration = (value) => {
+      const [mins, secs] = value.split(':').map(Number);
+      return mins * 60 + secs;
+    };
+
+    const togglePlay = () => {
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? '❚❚' : '▶';
+      if (isPlaying) {
+        timer = setInterval(() => {
+          if (progress >= duration) {
+            nextTrack();
+            return;
+          }
+          progress += 1;
+          updateProgress();
+        }, 1000);
+      } else {
+        clearInterval(timer);
+      }
+    };
+
+    const prevTrack = () => setTrack((currentTrack - 1 + playlistItems.length) % playlistItems.length);
+    const nextTrack = () => setTrack((currentTrack + 1) % playlistItems.length);
+
+    playPauseBtn.addEventListener('click', togglePlay);
+    document.getElementById('prevBtn').addEventListener('click', prevTrack);
+    document.getElementById('nextBtn').addEventListener('click', nextTrack);
+
+    progressBar.addEventListener('click', (event) => {
+      const rect = progressBar.getBoundingClientRect();
+      const percent = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
+      progress = Math.round(percent * duration);
+      updateProgress();
+    });
+
+    playlistItems.forEach((item, index) => {
+      item.addEventListener('click', () => {
+        setTrack(index);
+        if (isPlaying) {
+          clearInterval(timer);
+          togglePlay();
+          togglePlay();
+        }
+      });
+    });
+
+    setTrack(0);
+    updateProgress();
+  </script>
+</body>
+</html>

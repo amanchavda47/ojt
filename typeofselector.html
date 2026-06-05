@@ -1,0 +1,96 @@
+<html>
+<head>
+    <title>Register Form</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            font-family: Arial;
+        }
+
+        /* Element Selector */
+        h2 {
+            color: blue;
+        }
+
+        /* ID Selector */
+        #formbox {
+            background-color: lightgray;
+            padding: 20px;
+            width: 300px;
+        }
+
+        /* Class Selector */
+        .gender {
+            accent-color: red;
+        }
+
+        .hobby {
+            accent-color: green;
+        }
+
+        /* Group Selector */
+        input, button {
+            padding: 5px;
+            margin-top: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="formbox">
+
+    <h2>Register Form</h2>
+
+    <form>
+
+        <label>Name:</label>
+        <input type="text" placeholder="Enter your Name">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="text" placeholder="Enter Email">
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" placeholder="Enter Password">
+        <br><br>
+
+        <label>Contact No.:</label>
+        <input type="tel" placeholder="Enter Contact No.">
+        <br><br>
+
+        <label>Address:</label>
+        <input type="text" placeholder="Enter Address">
+        <br><br>
+
+        <label>State:</label>
+        <input type="text" placeholder="Enter State">
+        <br><br>
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" class="gender"> Male
+        <input type="radio" name="gender" class="gender"> Female
+        <br><br>
+
+        <label>Hobbies:</label><br>
+
+        <input type="checkbox" class="hobby"> Reading <br>
+        <input type="checkbox" class="hobby"> Gaming <br>
+        <input type="checkbox" class="hobby"> Watching Movies <br>
+        <input type="checkbox" class="hobby"> Listening Music
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    </div>
+
+</body>
+</html>

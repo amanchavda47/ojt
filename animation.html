@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVG Animation using CSS Transform</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: lightgray;
+        }
+
+        .shape {
+            animation: animateShape 5s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes animateShape {
+            0% {
+                transform: translateX(0px) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateX(100px) rotate(90deg) scale(1.2);
+            }
+            50% {
+                transform: translateY(100px) rotate(180deg) scale(1.5);
+            }
+            75% {
+                transform: translateX(-100px) rotate(270deg) scale(1.2);
+            }
+            100% {
+                transform: translateX(0px) rotate(360deg) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <svg width="300" height="300">
+        <rect class="shape" x="100" y="100" width="80" height="80" fill="blue"></rect>
+    </svg>
+
+</body>
+</html>
